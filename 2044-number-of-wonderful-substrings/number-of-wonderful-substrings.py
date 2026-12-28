@@ -1,16 +1,16 @@
 
 class Solution:
     def wonderfulSubstrings(self, word: str) -> int:
-        count = [0] * 1024
-        count[0] = 1
+        count = [0] * (1 << 10)
 
+        count[0] = 1
         mask = 0
         ans = 0
 
         for ch in word:
             bit = ord(ch) - ord('a')
 
-            # Toggle the current character's parity
+            # Toggle the current character's bit
             mask ^= (1 << bit)
 
             # Case 1: All characters have even frequency
